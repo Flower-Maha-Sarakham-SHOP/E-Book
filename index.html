@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Book: ลักษณะของครูที่ดีและจรรยาบรรณวิชาชีพครู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --navy-dark: #070F1E;
+    --navy-primary: #0A192F;
+    --navy-surface: #112240;
+    --blue-deep: #1E3A8A;
+    --blue-accent: #2563EB;
+    --blue-light: #38BDF8;
+    --blue-ice: #F0F9FF;
+    --gold: #F59E0B;
+    --gold-light: #FDE68A;
+    --text-white: #FFFFFF;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --paper-bg: #FFFFFF;
+    --shadow-3d: 0 25px 50px -12px rgba(10, 25, 47, 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: radial-gradient(circle at 50% 30%, #1E3A8A 0%, #0A192F 70%, #030712 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 20px 10px;
+  }
+
+  /* Header & Navigation Bar */
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 1000;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-white);
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .brand i {
+    color: var(--blue-light);
+    font-size: 1.4rem;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-nav {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-white);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-nav:hover {
+    background: var(--blue-accent);
+    border-color: var(--blue-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+
+  .btn-nav i { font-size: 1rem; }
+
+  /* 3D Book Stage Container */
+  .book-stage {
+    perspective: 2000px;
+    width: 100%;
+    max-width: 960px;
+    height: 640px;
+    margin-top: 60px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Main Book Container */
+  .book {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+
+  /* Page Base Styling */
+  .page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: var(--paper-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow-3d);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.5s ease, visibility 0.5s;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+  }
+
+  .page.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: rotateY(0deg);
+    z-index: 10;
+  }
+
+  .page.flipped-left {
+    transform: rotateY(-180deg);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+  }
+
+  /* Page Content Header Bar */
+  .page-header {
+    background: linear-gradient(135deg, var(--navy-primary) 0%, var(--blue-deep) 100%);
+    color: var(--text-white);
+    padding: 24px 36px 20px;
+    position: relative;
+    border-bottom: 4px solid var(--blue-light);
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--blue-light);
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.15rem; /* ตัวใหญ่ เด่น ชัดเจน ตามคำขอ */
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .page-header h2 {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.25;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .page-header h2 i { color: var(--gold); }
+
+  .page-body {
+    padding: 30px 36px;
+    flex-grow: 1;
+    overflow-y: auto;
+    background: #F8FAFC;
+  }
+
+  .page-footer {
+    padding: 12px 36px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* COVER PAGE STYLING */
+  .page-cover {
+    background: radial-gradient(circle at top right, #1E3A8A 0%, #0A192F 60%, #070F1E 100%);
+    color: var(--text-white);
+    padding: 50px 40px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .cover-border {
+    border: 2px dashed rgba(56, 189, 248, 0.35);
+    border-radius: 12px;
+    padding: 40px 30px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .cover-icon {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    color: var(--text-white);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+    margin-bottom: 24px;
+  }
+
+  .cover-tag {
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+
+  .page-cover h1 {
+    font-family: 'Kanit', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    color: #FFFFFF;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .cover-sub {
+    font-size: 1.15rem;
+    color: #94A3B8;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .equation-box {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.1rem;
+    color: var(--blue-light);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .equation-box b { color: #FFFFFF; }
+  .equation-box .plus { color: var(--gold); font-weight: 800; }
+
+  /* CONTENT GRIDS & CARDS */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .card-item {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.15);
+    border-color: var(--blue-accent);
+  }
+
+  .card-header-icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--blue-ice);
+    color: var(--blue-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+
+  .card-num {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--blue-deep);
+  }
+
+  .card-item h3, .card-item h4 {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy-primary);
+    margin-bottom: 6px;
+  }
+
+  .card-item p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* 7 TRAITS BIG STYLED LIST */
+  .trait-item {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 6px solid var(--blue-accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .trait-tag {
+    background: var(--navy-primary);
+    color: var(--blue-light);
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .trait-content h3 {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.15rem;
+    color: var(--navy-primary);
+    margin-bottom: 4px;
+  }
+
+  .trait-content p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ETHICS PILLARS */
+  .ethics-row {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    align-items: center;
+    border: 1px solid var(--border-color);
+  }
+
+  .ethics-badge {
+    background: linear-gradient(135deg, var(--navy-primary), var(--blue-deep));
+    color: var(--gold);
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .ethics-text h4 {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.1rem;
+    color: var(--navy-primary);
+    margin-bottom: 4px;
+  }
+
+  .ethics-text p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* QUIZ INTERACTIVE STYLING */
+  .quiz-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+
+  .quiz-q {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--navy-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .quiz-q i { color: var(--blue-accent); transition: transform 0.3s ease; }
+
+  .quiz-ans {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-color);
+    font-size: 0.95rem;
+    color: var(--blue-deep);
+    display: none;
+    background: var(--blue-ice);
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .quiz-item.open .quiz-ans { display: block; }
+  .quiz-item.open .quiz-q i { transform: rotate(180deg); }
+
+  /* BOTTOM NAVIGATION BAR FOR BOOK */
+  .bottom-controls {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+  }
+
+  .btn-flip {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--blue-accent);
+    color: #FFFFFF;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-flip:hover:not(:disabled) {
+    background: var(--blue-light);
+    transform: scale(1.1);
+  }
+
+  .btn-flip:disabled {
+    background: rgba(255, 255, 255, 0.15);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .page-indicator {
+    color: var(--text-white);
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    background: rgba(10, 25, 47, 0.7);
+    padding: 6px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  /* MODAL TABLE OF CONTENTS */
+  .modal-toc {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 15, 30, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  .modal-toc.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .toc-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 540px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .toc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .toc-header h3 {
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.5rem;
+    color: var(--navy-primary);
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toc-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #F8FAFC;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1rem;
+    color: var(--navy-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+  }
+
+  .toc-item:hover {
+    background: var(--blue-ice);
+    border-color: var(--blue-accent);
+    color: var(--blue-accent);
+  }
+
+  /* RESPONSIVE DESIGN */
+  @media (max-width: 768px) {
+    .book-stage { height: 72vh; }
+    .page-header { padding: 18px 20px; }
+    .page-header h2 { font-size: 1.4rem; }
+    .section-badge { font-size: 1rem; padding: 4px 12px; }
+    .page-body { padding: 20px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .ethics-row { grid-template-columns: 1fr; gap: 8px; }
+    .page-cover h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Navigation Controls -->
+  <header class="top-bar">
+    <div class="brand">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>E-Book วิชาชีพครู</span>
+      <span>จัดทำโดย นางสาว กิตติยาภรณ์ บรรลือ</span>
+    </div>
+    <div class="nav-controls">
+      <button class="btn-nav" id="btnSound">
+        <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+        <span>เสียงเปิดหน้า</span>
+      </button>
+      <button class="btn-nav" id="btnTOC">
+        <i class="fa-solid fa-list-ul"></i>
+        <span>สารบัญ</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3D Book Stage Container -->
+  <main class="book-stage">
+    <div class="book" id="book">
+
+      <!-- PAGE 1: COVER -->
+      <section class="page active" data-page="1">
+        <div class="page-cover">
+          <div class="cover-border">
+            <div class="cover-icon">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="cover-tag">ใบความรู้ · วิชาชีพครู</span>
+            <h1>ลักษณะของครูที่ดี<br>และจรรยาบรรณวิชาชีพครู</h1>
+            <p class="cover-sub">เอกสารสรุปสาระสำคัญเกี่ยวกับบทบาท คุณลักษณะ 7 ด้าน และมาตรฐานจรรยาบรรณวิชาชีพ 5 หมวด ตามข้อบังคับคุรุสภา พ.ศ. 2556</p>
+            <div class="equation-box">
+              <b>ความรู้</b> <span class="plus">+</span> 
+              <b>คุณธรรม</b> <span class="plus">+</span> 
+              <b>ทักษะวิชาชีพ</b> <span class="plus">+</span> 
+              <b>จรรยาบรรณ</b> <span class="plus">=</span> 
+              <b style="color: var(--gold);">ครูที่ดี</b>
+            </div>
+          </div>
+        </div>
+       
+      </section>
+
+      <!-- PAGE 2: CHAPTER 1 -->
+      <section class="page" data-page="2">
+        <header class="page-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-bookmark"></i> 01 — ความหมายและบทบาท
+          </div>
+          <h2><i class="fa-solid fa-user-tie"></i> ครูคือใคร? ทำหน้าที่อะไรบ้าง</h2>
+        </header>
+        <main class="page-body">
+          <p style="font-size: 1.05rem; line-height: 1.7; color: #334155; margin-bottom: 20px;">
+            <b>ครู</b> หมายถึง ผู้ประกอบวิชาชีพทางการศึกษาที่มีหน้าที่หลักในการจัดการเรียนการสอนและส่งเสริมการเรียนรู้ของผู้เรียน นอกจากการถ่ายทอดความรู้แล้ว ยังมีบทบาทในการอบรมสั่งสอน ปลูกฝังคุณธรรมจริยธรรม และเป็นแบบอย่างที่ดีแก่ผู้เรียน
+          </p>
+
+          <div class="grid-2">
+            <div class="card-item">
+              <div class="card-header-icon">
+                <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <span class="card-num">บทบาทที่ ๑</span>
+              </div>
+              <h3>การจัดการเรียนการสอน</h3>
+              <p>วางแผน ออกแบบ และจัดกิจกรรมการเรียนรู้ให้เหมาะสมกับธรรมชาติและความต้องการของผู้เรียน</p>
+            </div>
+
+            <div class="card-item">
+              <div class="card-header-icon">
+                <div class="card-icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+                <span class="card-num">บทบาทที่ ๒</span>
+              </div>
+              <h3>การอบรมบ่มนิสัย</h3>
+              <p>ปลูกฝังคุณธรรม จริยธรรม ค่านิยมอันดีงาม และระเบียบวินัยเพื่อเติบโตเป็นพลเมืองที่ดี</p>
+            </div>
+
+            <div class="card-item">
+              <div class="card-header-icon">
+                <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
+                <span class="card-num">บทบาทที่ ๓</span>
+              </div>
+              <h3>การแนะแนวและให้คำปรึกษา</h3>
+              <p>คอยช่วยเหลือ ดูแล และให้คำแนะนำผู้เรียนทั้งในด้านการเรียน การปรับตัว และการดำเนินชีวิต</p>
+            </div>
+
+            <div class="card-item">
+              <div class="card-header-icon">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <span class="card-num">บทบาทที่ ๔</span>
+              </div>
+              <h3>การวัดและประเมินผล</h3>
+              <p>ติดตามพัฒนาการของผู้เรียนอย่างเป็นระบบและนำผลประเมินมาปรับปรุงการจัดการเรียนรู้</p>
+            </div>
+          </div>
+        </main>
+        <footer class="page-footer">
+          <span>หมวดที่ 1: ความหมายและบทบาทหน้าที่</span>
+          <span>หน้า 2 จาก 7</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 3: CHAPTER 2 (PART 1) -->
+      <section class="page" data-page="3">
+        <header class="page-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-star"></i> 02 — คุณลักษณะ 7 ด้าน (ส่วนที่ 1)
+          </div>
+          <h2><i class="fa-solid fa-ribbon"></i> ลักษณะของครูที่ดี (ด้าน 3.1 - 3.4)</h2>
+        </header>
+        <main class="page-body">
+          <div class="trait-item">
+            <span class="trait-tag">ด้าน ๓.๑</span>
+            <div class="trait-content">
+              <h3>ด้านคุณธรรมและจริยธรรม</h3>
+              <p>มีความซื่อสัตย์สุจริต ยุติธรรม มีเมตตา กรุณา และรับผิดชอบต่อหน้าที่ ปฏิบัติต่อผู้เรียนทุกคนอย่างเท่าเทียม ไม่เลือกปฏิบัติ และกล้ายอมรับความผิดพลาดของตนเอง</p>
+            </div>
+          </div>
+
+          <div class="trait-item">
+            <span class="trait-tag">ด้าน ๓.๒</span>
+            <div class="trait-content">
+              <h3>ด้านความรู้และความสามารถ</h3>
+              <p>มีความรู้ความเชี่ยวชาญลึกซึ้งในเนื้อหาวิชาที่สอน เทคนิคการสอนสมัยใหม่ ออกแบบกิจกรรมและเลือกใช้สื่อการเรียนรู้ที่เหมาะกับความแตกต่างระหว่างบุคคล</p>
+            </div>
+          </div>
+
+          <div class="trait-item">
+            <span class="trait-tag">ด้าน ๓.๓</span>
+            <div class="trait-content">
+              <h3>ด้านบุคลิกภาพ</h3>
+              <p>แต่งกายสุภาพเรียบร้อย มีกิริยามารยาทดี วาจาสุภาพไพเราะ และสามารถควบคุมอารมณ์ได้ดีเยี่ยม เพื่อสร้างความน่าเชื่อถือและเป็นแบบอย่างที่เหมาะสมแก่ศิษย์</p>
+            </div>
+          </div>
+
+          <div class="trait-item">
+            <span class="trait-tag">ด้าน ๓.๔</span>
+            <div class="trait-content">
+              <h3>ด้านมนุษยสัมพันธ์</h3>
+              <p>สร้างความสัมพันธ์อันดีกับผู้เรียน ผู้ปกครอง เพื่อนร่วมงาน และชุมชน รับฟังความคิดเห็นอย่างเปิดกว้าง และเข้าใจความแตกต่างทางสังคมและวัฒนธรรม</p>
+            </div>
+          </div>
+        </main>
+        <footer class="page-footer">
+          <span>หมวดที่ 2: คุณลักษณะ 7 ด้านของครูที่ดี</span>
+          <span>หน้า 3 จาก 7</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 4: CHAPTER 2 (PART 2) -->
+      <section class="page" data-page="4">
+        <header class="page-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-star"></i> 02 — คุณลักษณะ 7 ด้าน (ส่วนที่ 2)
+          </div>
+          <h2><i class="fa-solid fa-laptop-code"></i> ลักษณะของครูที่ดี (ด้าน 3.5 - 3.7)</h2>
+        </header>
+        <main class="page-body">
+          <div class="trait-item" style="border-left-color: var(--gold);">
+            <span class="trait-tag">ด้าน ๓.๕</span>
+            <div class="trait-content">
+              <h3>ด้านภาวะผู้นำ</h3>
+              <p>มีความสามารถในการบริหารจัดการชั้นเรียน กล้าตัดสินใจในสถานการณ์สำคัญ สร้างแรงบันดาลใจ และริเริ่มโครงการใหม่ๆ ที่ส่งเสริมศักยภาพของผู้เรียน</p>
+            </div>
+          </div>
+
+          <div class="trait-item" style="border-left-color: var(--gold);">
+            <span class="trait-tag">ด้าน ๓.๖</span>
+            <div class="trait-content">
+              <h3>ด้านการพัฒนาตนเอง</h3>
+              <p>เป็นผู้ใฝ่รู้อย่างต่อเนื่อง แสวงหาความรู้ใหม่ๆ และพัฒนาทักษะวิชาชีพให้ทันต่อการเปลี่ยนแปลงทางวิชาการ เศรษฐกิจ สังคม และนวัตกรรมโลก</p>
+            </div>
+          </div>
+
+          <div class="trait-item" style="border-left-color: var(--gold);">
+            <span class="trait-tag">ด้าน ๓.๗</span>
+            <div class="trait-content">
+              <h3>ด้านการใช้เทคโนโลยีในการจัดการเรียนรู้</h3>
+              <p>ประยุกต์ใช้สื่อดิจิทัล แพลตฟอร์มการเรียนรู้ออนไลน์ เครื่องมือ AI และเทคโนโลยีสมัยใหม่ เพื่อส่งเสริมการเรียนรู้ที่เข้าถึงง่ายและกระตุ้นความสนใจของผู้เรียน</p>
+            </div>
+          </div>
+
+          <div style="background: var(--blue-ice); border: 1px solid rgba(37, 99, 235, 0.2); padding: 16px 20px; border-radius: 12px; margin-top: 10px;">
+            <p style="margin:0; font-size: 0.95rem; color: var(--blue-deep);">
+              <i class="fa-solid fa-circle-info" style="color: var(--blue-accent);"></i> 
+              <b>ข้อสังเกต:</b> คุณลักษณะทั้ง 7 ด้านนี้ ช่วยเกื้อหนุนให้ครูสามารถจัดกิจกรรมการเรียนรู้ได้อย่างมีประสิทธิภาพและได้รับการยอมรับจากสังคม
+            </p>
+          </div>
+        </main>
+        <footer class="page-footer">
+          <span>หมวดที่ 2: คุณลักษณะ 7 ด้าน (ต่อ)</span>
+          <span>หน้า 4 จาก 7</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 5: CHAPTER 3 -->
+      <section class="page" data-page="5">
+        <header class="page-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-shield-halved"></i> 03 — จรรยาบรรณวิชาชีพ
+          </div>
+          <h2><i class="fa-solid fa-scale-balanced"></i> จรรยาบรรณวิชาชีพครู 5 หมวด</h2>
+        </header>
+        <main class="page-body">
+          <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px;">
+            ตามข้อบังคับคุรุสภาว่าด้วยจรรยาบรรณของวิชาชีพ พ.ศ. 2556 กำหนดแบบแผนความประพฤติไว้ 5 หมวด 9 ข้อ เพื่อรักษาเกียรติและศักดิ์ศรีวิชาชีพ:
+          </p>
+
+          <div class="ethics-row">
+            <div class="ethics-badge">หมวดที่ ๑<br>ต่อตนเอง</div>
+            <div class="ethics-text">
+              <h4>จรรยาบรรณต่อตนเอง</h4>
+              <p>มีวินัยในตนเอง พัฒนาตนเองด้านวิชาชีพ บุคลิกภาพ และวิสัยทัศน์อย่างต่อเนื่อง</p>
+            </div>
+          </div>
+
+          <div class="ethics-row">
+            <div class="ethics-badge">หมวดที่ ๒<br>ต่อวิชาชีพ</div>
+            <div class="ethics-text">
+              <h4>จรรยาบรรณต่อวิชาชีพ</h4>
+              <p>รัก ศรัทธา ซื่อสัตย์สุจริต ละเว้นการกระทำที่ทำให้องค์กรหรือวิชาชีพเสื่อมเสียเกียรติยศ</p>
+            </div>
+          </div>
+
+          <div class="ethics-row">
+            <div class="ethics-badge">หมวดที่ ๓<br>ต่อผู้รับบริการ</div>
+            <div class="ethics-text">
+              <h4>จรรยาบรรณต่อผู้รับบริการ</h4>
+              <p>รัก เมตตา เอาใจใส่ ช่วยเหลือผู้เรียนอย่างเสมอภาค โดยไม่กระทำสิ่งที่เป็นอันตรายต่อผู้เรียน</p>
+            </div>
+          </div>
+
+          <div class="ethics-row">
+            <div class="ethics-badge">หมวดที่ ๔<br>ต่อผู้ร่วมวิชาชีพ</div>
+            <div class="ethics-text">
+              <h4>จรรยาบรรณต่อผู้ร่วมประกอบวิชาชีพ</h4>
+              <p>ช่วยเหลือเกื้อกูลกันอย่างสร้างสรรค์ ยึดมั่นระบบคุณธรรม และสร้างความสามัคคีในหมู่คณะ</p>
+            </div>
+          </div>
+
+          <div class="ethics-row">
+            <div class="ethics-badge">หมวดที่ ๕<br>ต่อสังคม</div>
+            <div class="ethics-text">
+              <h4>จรรยาบรรณต่อสังคม</h4>
+              <p>เป็นผู้นำในการอนุรักษ์และพัฒนาเศรษฐกิจ สังคม ศิลปวัฒนธรรม สิ่งแวดล้อม และภูมิปัญญา</p>
+            </div>
+          </div>
+        </main>
+        <footer class="page-footer">
+          <span>หมวดที่ 3: จรรยาบรรณ 5 หมวด คุรุสภา</span>
+          <span>หน้า 5 จาก 7</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 6: CHAPTER 4 -->
+      <section class="page" data-page="6">
+        <header class="page-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-diagram-project"></i> 04 — สรุปสาระสำคัญ
+          </div>
+          <h2><i class="fa-solid fa-bullseye"></i> แผนผังความเชื่อมโยงครูยุคใหม่</h2>
+        </header>
+        <main class="page-body">
+          <div style="background: #FFFFFF; border: 2px dashed var(--blue-accent); border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 20px;">
+            <h3 style="font-family:'Kanit'; color: var(--navy-primary); font-size: 1.3rem; margin-bottom: 8px;">
+              สูตรความสำเร็จของครูมืออาชีพ
+            </h3>
+            <p style="color: var(--text-muted); font-size: 1rem;">
+              ครูที่ดี = คุณลักษณะ 7 ด้าน + จรรยาบรรณ 5 หมวด
+            </p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 20px;">
+            <div style="background: #FFFFFF; padding: 18px; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h4 style="font-family:'Kanit'; color: var(--blue-deep); font-size: 1.1rem; margin-bottom: 10px;">
+                <i class="fa-solid fa-check-double" style="color: var(--blue-accent);"></i> การยึดมั่นในวิชาชีพ
+              </h4>
+              <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+                การยึดมั่นในจรรยาบรรณเป็นเข็มทิศทิศทางความประพฤติ ช่วยให้ครูปฏิบัติหน้าที่ได้อย่างถูกต้อง มีเกียรติ และได้รับความไว้วางใจจากสังคม
+              </p>
+            </div>
+
+            <div style="background: #FFFFFF; padding: 18px; border-radius: 12px; border: 1px solid var(--border-color);">
+              <h4 style="font-family:'Kanit'; color: var(--blue-deep); font-size: 1.1rem; margin-bottom: 10px;">
+                <i class="fa-solid fa-award" style="color: var(--gold);"></i> ผลลัพธ์ต่อผู้เรียน
+              </h4>
+              <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+                ผู้เรียนได้รับการพัฒนาทั้งด้านความรู้ ทักษะ และคุณธรรม จริยธรรม เติบโตเป็นกำลังสำคัญของชาติอย่างมีคุณภาพ
+              </p>
+            </div>
+          </div>
+        </main>
+        <footer class="page-footer">
+          <span>หมวดที่ 4: สรุปและบทวิเคราะห์</span>
+          <span>หน้า 6 จาก 7</span>
+        </footer>
+      </section>
+
+      <!-- PAGE 7: CHAPTER 5 -->
+      <section class="page" data-page="7">
+        <header class="page-header">
+          <div class="section-badge">
+            <i class="fa-solid fa-circle-question"></i> 05 — คำถามทบทวน
+          </div>
+          <h2><i class="fa-solid fa-pen-to-square"></i> ทบทวนความเข้าใจ (คลิกเพื่อดูเฉลย)</h2>
+        </header>
+        <main class="page-body">
+          <div class="quiz-item">
+            <div class="quiz-q">
+              <span>๑. ครูมีบทบาทหน้าที่หลักสำคัญ ๕ ประการอะไรบ้าง?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="quiz-ans">
+              <b>แนวตอบ:</b> 1) การจัดการเรียนการสอน 2) การอบรมบ่มนิสัย 3) การแนะแนวและให้คำปรึกษา 4) การวัดประเมินผล และ 5) การพัฒนาตนเองและวิชาชีพ
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <div class="quiz-q">
+              <span>๒. ลักษณะของครูที่ดี ๗ ด้าน ครอบคลุมเรื่องใดบ้าง?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="quiz-ans">
+              <b>แนวตอบ:</b> ด้านคุณธรรมจริยธรรม, ความรู้ความสามารถ, บุคลิกภาพ, มนุษยสัมพันธ์, ภาวะผู้นำ, การพัฒนาตนเอง และการใช้เทคโนโลยี
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <div class="quiz-q">
+              <span>๓. จรรยาบรรณวิชาชีพครูแบ่งออกเป็นกี่หมวด?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="quiz-ans">
+              <b>แนวตอบ:</b> แบ่งเป็น 5 หมวด ได้แก่ ต่อตนเอง, ต่อวิชาชีพ, ต่อผู้รับบริการ, ต่อผู้ร่วมประกอบวิชาชีพ และต่อสังคม
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <div class="quiz-q">
+              <span>๔. ทำไมครูยุคใหม่จึงจำเป็นต้องพัฒนาทักษะด้านเทคโนโลยี?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="quiz-ans">
+              <b>แนวตอบ:</b> เพื่อให้นำสื่อนวัตกรรมและเครื่องมือดิจิทัลมาประยุกต์ใช้ในการจัดการเรียนรู้ได้อย่างหลากหลาย ตอบสนองต่อผู้เรียนยุคดิจิทัลได้อย่างมีประสิทธิภาพ
+            </div>
+          </div>
+        </main>
+        <footer class="page-footer">
+          <span>หมวดที่ 5: แบบทบทวนความเข้าใจ</span>
+          <span>หน้า 7 จาก 7</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Interactive Page Controls -->
+  <nav class="bottom-controls">
+    <button class="btn-flip" id="btnPrev" disabled>
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="page-indicator" id="pageIndicator">
+      หน้า 1 / 7
+    </div>
+    <button class="btn-flip" id="btnNext">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </nav>
+
+  <!-- Table of Contents Modal -->
+  <div class="modal-toc" id="modalTOC">
+    <div class="toc-box">
+      <div class="toc-header">
+        <h3><i class="fa-solid fa-book-open" style="color: var(--blue-accent);"></i> สารบัญหนังสือ</h3>
+        <button id="btnCloseTOC" style="background:none; border:none; font-size: 1.4rem; cursor:pointer; color: var(--text-muted);">&times;</button>
+      </div>
+      <ul class="toc-list">
+        <li class="toc-item" data-goto="1">
+          <span>หน้าปก: ลักษณะของครูที่ดีและจรรยาบรรณวิชาชีพครู</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </li>
+        <li class="toc-item" data-goto="2">
+          <span>01 — ความหมายและบทบาทหน้าที่ของครู</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </li>
+        <li class="toc-item" data-goto="3">
+          <span>02 — คุณลักษณะ 7 ด้านของครูที่ดี (ส่วนที่ 1)</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </li>
+        <li class="toc-item" data-goto="4">
+          <span>02 — คุณลักษณะ 7 ด้านของครูที่ดี (ส่วนที่ 2)</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </li>
+        <li class="toc-item" data-goto="5">
+          <span>03 — จรรยาบรรณวิชาชีพครู 5 หมวด</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </li>
+        <li class="toc-item" data-goto="6">
+          <span>04 — สรุปสาระสำคัญ & ผังความเชื่อมโยง</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </li>
+        <li class="toc-item" data-goto="7">
+          <span>05 — คำถามทบทวนความเข้าใจ</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+  let currentPage = 1;
+  const totalPages = 7;
+  let soundEnabled = true;
+
+  const pages = document.querySelectorAll('.page');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const pageIndicator = document.getElementById('pageIndicator');
+  const modalTOC = document.getElementById('modalTOC');
+  const btnTOC = document.getElementById('btnTOC');
+  const btnCloseTOC = document.getElementById('btnCloseTOC');
+  const btnSound = document.getElementById('btnSound');
+  const soundIcon = document.getElementById('soundIcon');
+
+  // Synthetic Sound Effect using Web Audio API
+  function playPageFlipSound() {
+    if(!soundEnabled) return;
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = audioCtx.sampleRate * 0.1; 
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(600, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.08);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      noise.start();
+    } catch(e) {}
+  }
+
+  function updatePageDisplay() {
+    pages.forEach((page, index) => {
+      const pageNum = index + 1;
+      if (pageNum === currentPage) {
+        page.className = 'page active';
+      } else if (pageNum < currentPage) {
+        page.className = 'page flipped-left';
+      } else {
+        page.className = 'page';
+      }
+    });
+
+    pageIndicator.textContent = `หน้า ${currentPage} / ${totalPages}`;
+    btnPrev.disabled = (currentPage === 1);
+    btnNext.disabled = (currentPage === totalPages);
+  }
+
+  function goToPage(pageNum) {
+    if (pageNum < 1 || pageNum > totalPages || pageNum === currentPage) return;
+    currentPage = pageNum;
+    playPageFlipSound();
+    updatePageDisplay();
+  }
+
+  btnNext.addEventListener('click', () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      playPageFlipSound();
+      updatePageDisplay();
+    }
+  });
+
+  btnPrev.addEventListener('click', () => {
+    if (currentPage > 1) {
+      currentPage--;
+      playPageFlipSound();
+      updatePageDisplay();
+    }
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'Space') {
+      if (currentPage < totalPages) {
+        currentPage++;
+        playPageFlipSound();
+        updatePageDisplay();
+      }
+    } else if (e.key === 'ArrowLeft') {
+      if (currentPage > 1) {
+        currentPage--;
+        playPageFlipSound();
+        updatePageDisplay();
+      }
+    }
+  });
+
+  // Toggle Quiz Accordion
+  document.querySelectorAll('.quiz-q').forEach(q => {
+    q.addEventListener('click', () => {
+      q.parentElement.classList.toggle('open');
+    });
+  });
+
+  // Table of Contents Navigation
+  btnTOC.addEventListener('click', () => modalTOC.classList.add('show'));
+  btnCloseTOC.addEventListener('click', () => modalTOC.classList.remove('show'));
+  modalTOC.addEventListener('click', (e) => {
+    if(e.target === modalTOC) modalTOC.classList.remove('show');
+  });
+
+  document.querySelectorAll('.toc-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const targetPage = parseInt(item.getAttribute('data-goto'));
+      goToPage(targetPage);
+      modalTOC.classList.remove('show');
+    });
+  });
+
+  // Sound Toggle
+  btnSound.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    if(soundEnabled) {
+      soundIcon.className = 'fa-solid fa-volume-high';
+      btnSound.style.opacity = '1';
+    } else {
+      soundIcon.className = 'fa-solid fa-volume-xmark';
+      btnSound.style.opacity = '0.6';
+    }
+  });
+
+  // Touch Swipe Support for Mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+  const bookStage = document.querySelector('.book-stage');
+
+  bookStage.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, false);
+
+  bookStage.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, false);
+
+  function handleSwipe() {
+    if (touchEndX < touchStartX - 50) {
+      if (currentPage < totalPages) {
+        currentPage++;
+        playPageFlipSound();
+        updatePageDisplay();
+      }
+    }
+    if (touchEndX > touchStartX + 50) {
+      if (currentPage > 1) {
+        currentPage--;
+        playPageFlipSound();
+        updatePageDisplay();
+      }
+    }
+  }
+
+  // Initialize
+  updatePageDisplay();
+</script>
+</body>
+</html>
